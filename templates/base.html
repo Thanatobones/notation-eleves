@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestion des Notes{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Gestion des Notes Scolaires</h1>
+            <p>Système de suivi des élèves et des performances</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Accueil</a></li>
+                <li><a href="{{ url_for('list_students') }}">Élèves</a></li>
+                <li><a href="{{ url_for('list_subjects') }}">Matières</a></li>
+                <li><a href="{{ url_for('add_grade') }}">Ajouter une note</a></li>
+                <li><a href="{{ url_for('add_behavior_assessment') }}">Évaluer comportement</a></li>
+                <li><a href="{{ url_for('list_grading_scales') }}">Barèmes</a></li>
+                <li><a href="{{ url_for('reports') }}">Rapports</a></li>
+            </ul>
+        </nav>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Rapports{% endblock %}
+
+{% block content %}
+<h2>Génération de rapports</h2>
+
+<h3>Rapport par élève</h3>
+<form action="" method="GET" style="margin-bottom: 30px;">
+    <div class="form-group">
+        <label for="student_select">Sélectionner un élève :</label>
+        <select id="student_select" name="student_id" onchange="if(this.value) window.location.href='{{ url_for('student_report', student_id=0) }}'.replace('0', this.value)">
+            <option value="">-- Choisir un élève --</option>
+            {% for student in students %}
+            <option value="{{ student.id }}">{{ student.first_name }} {{ student.last_name }} ({{ student.class_name }})</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
+<h3>Rapport par classe</h3>
+<div style="margin: 20px 0;">
+    {% for class in classes %}
+    <a href="{{ url_for('class_report', class_name=class) }}" class="btn">{{ class }}</a>
+    {% endfor %}
+</div>
+{% endblock %}

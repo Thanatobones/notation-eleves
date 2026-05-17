@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Barèmes de notation{% endblock %}
+
+{% block content %}
+<h2>Barèmes de notation</h2>
+
+<div style="margin: 20px 0;">
+    <a href="{{ url_for('add_grading_scale') }}" class="btn btn-success">➕ Ajouter un barème</a>
+</div>
+
+<p><strong>Barème actif :</strong> {{ active_scale.name if active_scale else 'Aucun' }}</p>
+
+{% if scales %}
+<table>
+    <thead>
+        <tr>
+            <th>Nom du barème</th>
+            <th>Excellent (min)</th>
+            <th>Bien (min)</th>
+            <th>Assez bien (min)</th>
+            <th>Passable (min)</th>
+            <th>Insuffisant (min)</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for scale in scales %}
+        <tr {% if scale.is_active %}style="background: #d4edda;"{% endif %}>
+            <td><strong>{{ scale.name }}</strong></td>
+            <td>{{ scale.excellent_min }}/20</td>
+            <td>{{ scale.good_min }}/20</td>
+            <td>{{ scale.average_min }}/20</td>
+            <td>{{ scale.passing_min }}/20</td>
+            <td>{{ scale.poor_min }}/20</td>
+            <td>
+                {% if scale.is_active %}
+                <span style="color: green; font-weight: bold;">✓ Actif</span>
+                {% else %}
+                <span style="color: grey;">Inactif</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not scale.is_active %}
+                <a href="{{ url_for('activate_grading_scale', scale_id=scale.id) }}" class="btn btn-success">Activer</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+    <h3>Comprendre les barèmes</h3>
+    <p>Les barèmes permettent de définir les seuils pour les appréciations :</p>
+    <ul>
+        <li><strong>Excellent :</strong> Note supérieure ou égale au seuil "Excellent"</li>
+        <li><strong>Bien :</strong> Entre le seuil "Bien" et "Excellent"</li>
+        <li><strong>Assez bien :</strong> Entre le seuil "Assez bien" et "Bien"</li>
+        <li><strong>Passable :</strong> Entre le seuil "Passable" et "Assez bien"</li>
+        <li><strong>Insuffisant :</strong> Entre le seuil "Insuffisant" et "Passable"</li>
+        <li><strong>Très insuffisant :</strong> En dessous du seuil "Insuffisant"</li>
+    </ul>
+</div>
+{% else %}
+<p>Aucun barème enregistré.</p>
+{% endif %}
+{% endblock %}

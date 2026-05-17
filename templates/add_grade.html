@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter une note{% endblock %}
+
+{% block content %}
+<h2>Ajouter une note</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="student_id">Élève :</label>
+        <select id="student_id" name="student_id" required>
+            <option value="">-- Sélectionner un élève --</option>
+            {% for student in students %}
+            <option value="{{ student.id }}" {% if selected_student and selected_student|int == student.id %}selected{% endif %}>
+                {{ student.first_name }} {{ student.last_name }} ({{ student.class_name }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="subject_id">Matière :</label>
+        <select id="subject_id" name="subject_id" required>
+            <option value="">-- Sélectionner une matière --</option>
+            {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="grade_type">Type d'évaluation :</label>
+        <select id="grade_type" name="grade_type">
+            <option value="Devoir">Devoir</option>
+            <option value="Contrôle">Contrôle</option>
+            <option value="Examen">Examen</option>
+            <option value="Oral">Oral</option>
+            <option value="TP">TP</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="grade">Note obtenue :</label>
+        <input type="number" id="grade" name="grade" step="0.25" min="0" required>
+    </div>
+
+    <div class="form-group">
+        <label for="max_grade">Note maximale :</label>
+        <input type="number" id="max_grade" name="max_grade" step="0.5" min="1" value="20" required>
+    </div>
+
+    <div class="form-group">
+        <label for="date">Date :</label>
+        <input type="date" id="date" name="date" value="{{ today }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="comment">Commentaire (optionnel) :</label>
+        <textarea id="comment" name="comment" placeholder="Remarques sur ce devoir..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer la note</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Annuler</a>
+</form>
+
+<script>
+    // Définir la date d'aujourd'hui par défaut
+    document.getElementById('date').valueAsDate = new Date();
+</script>
+{% endblock %}

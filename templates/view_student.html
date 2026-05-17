@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.first_name }} {{ student.last_name }}{% endblock %}
+
+{% block content %}
+<h2>{{ student.first_name }} {{ student.last_name }}</h2>
+<p><strong>Classe :</strong> {{ student.class_name }}</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Moyenne générale</h3>
+        <div class="stat-value">{{ stats.overall_avg }}/20</div>
+    </div>
+    <div class="stat-card">
+        <h3>Nombre de notes</h3>
+        <div class="stat-value">{{ stats.total_grades }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Tendance</h3>
+        <div class="stat-value">
+            {% if stats.trend > 0 %}+{% endif %}{{ stats.trend }}
+        </div>
+    </div>
+</div>
+
+<div style="margin: 20px 0;">
+    <a href="{{ url_for('add_grade', student_id=student.id) }}" class="btn btn-success">➕ Ajouter une note</a>
+    <a href="{{ url_for('add_behavior_assessment', student_id=student.id) }}" class="btn btn-success">➕ Évaluer comportement</a>
+    <a href="{{ url_for('add_comment', student_id=student.id) }}" class="btn">➕ Ajouter un commentaire</a>
+    <a href="{{ url_for('view_student_behavior', student_id=student.id) }}" class="btn">📋 Évaluations comportementales</a>
+    <a href="{{ url_for('student_report', student_id=student.id) }}" class="btn btn-secondary">📊 Voir le rapport</a>
+    <a href="{{ url_for('generate_student_pdf', student_id=student.id) }}" class="btn btn-secondary">📄 Télécharger PDF</a>
+</div>
+
+{% if grades %}
+<h3>Notes</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Matière</th>
+            <th>Type</th>
+            <th>Note</th>
+            <th>Commentaire</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for grade in grades %}
+        <tr>
+            <td>{{ grade.date }}</td>
+            <td>{{ grade.subject_name }}</td>
+            <td>{{ grade.grade_type }}</td>
+            <td>
+                {% set normalized = (grade.grade / grade.max_grade * 20)|round(2) %}
+                <span class="{% if normalized >= 14 %}grade-good{% elif normalized >= 10 %}grade-average{% else %}grade-poor{% endif %}">
+                    {{ normalized }}/20
+                </span>
+            </td>
+            <td>{{ grade.comment }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% if comments %}
+<h3>Commentaires</h3>
+{% for comment in comments %}
+<div class="comment-box">
+    <div class="comment-header">{{ comment.date }} - {{ comment.category }}</div>
+    <div>{{ comment.comment }}</div>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

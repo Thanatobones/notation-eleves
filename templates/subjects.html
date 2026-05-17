@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Matières{% endblock %}
+
+{% block content %}
+<h2>Liste des matières</h2>
+
+<div style="margin: 20px 0;">
+    <a href="{{ url_for('add_subject') }}" class="btn btn-success">➕ Ajouter une matière</a>
+</div>
+
+{% if subjects %}
+<table>
+    <thead>
+        <tr>
+            <th>Matière</th>
+            <th>Coefficient</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for subject in subjects %}
+        <tr>
+            <td>{{ subject.name }}</td>
+            <td>{{ subject.coefficient }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Aucune matière enregistrée.</p>
+{% endif %}
+{% endblock %}

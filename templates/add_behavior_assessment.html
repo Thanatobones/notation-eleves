@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Évaluation comportement/participation{% endblock %}
+
+{% block content %}
+<h2>Évaluation du comportement et de la participation</h2>
+
+<div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 20px 0;">
+    <h3>ℹ️ Note automatique</h3>
+    <p>Cette évaluation génère automatiquement une note sur 20 basée sur les critères suivants :</p>
+    <ul>
+        <li><strong>Participation (30%)</strong> : Niveau de participation en classe</li>
+        <li><strong>Comportement (25%)</strong> : Attitude et respect des règles</li>
+        <li><strong>Qualité du travail (30%)</strong> : Soin et efforts fournis</li>
+        <li><strong>Ponctualité (15%)</strong> : Respect des horaires et échéances</li>
+    </ul>
+    <p>Un commentaire détaillé sera également généré automatiquement.</p>
+</div>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="student_id">Élève :</label>
+        <select id="student_id" name="student_id" required>
+            <option value="">-- Sélectionner un élève --</option>
+            {% for student in students %}
+            <option value="{{ student.id }}" {% if selected_student and selected_student|int == student.id %}selected{% endif %}>
+                {{ student.first_name }} {{ student.last_name }} ({{ student.class_name }})
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="date">Date d'évaluation :</label>
+        <input type="date" id="date" name="date" required>
+    </div>
+
+    <h3>Critères d'évaluation (1 = Très insuffisant, 5 = Excellent)</h3>
+
+    <div class="form-group">
+        <label for="participation_level">Participation en classe :</label>
+        <select id="participation_level" name="participation_level" required>
+            <option value="1">1 - Très insuffisant (Aucune participation)</option>
+            <option value="2">2 - Insuffisant (Participation rare)</option>
+            <option value="3" selected>3 - Passable (Participation occasionnelle)</option>
+            <option value="4">4 - Bien (Participation régulière)</option>
+            <option value="5">5 - Excellent (Participation active et constructive)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="behavior_level">Comportement :</label>
+        <select id="behavior_level" name="behavior_level" required>
+            <option value="1">1 - Très insuffisant (Comportement problématique)</option>
+            <option value="2">2 - Insuffisant (Comportement à améliorer)</option>
+            <option value="3" selected>3 - Passable (Comportement acceptable)</option>
+            <option value="4">4 - Bien (Bon comportement)</option>
+            <option value="5">5 - Excellent (Comportement exemplaire)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="work_quality">Qualité du travail :</label>
+        <select id="work_quality" name="work_quality" required>
+            <option value="1">1 - Très insuffisant (Travail bâclé ou non rendu)</option>
+            <option value="2">2 - Insuffisant (Travail incomplet)</option>
+            <option value="3" selected>3 - Passable (Travail correct)</option>
+            <option value="4">4 - Bien (Travail soigné)</option>
+            <option value="5">5 - Excellent (Travail excellent et approfondi)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="punctuality">Ponctualité :</label>
+        <select id="punctuality" name="punctuality" required>
+            <option value="1">1 - Très insuffisant (Retards fréquents)</option>
+            <option value="2">2 - Insuffisant (Retards occasionnels)</option>
+            <option value="3" selected>3 - Passable (Généralement à l'heure)</option>
+            <option value="4">4 - Bien (Ponctuel)</option>
+            <option value="5">5 - Excellent (Toujours ponctuel)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="comment">Commentaire supplémentaire (optionnel) :</label>
+        <textarea id="comment" name="comment" placeholder="Ajoutez des remarques personnalisées si nécessaire..."></textarea>
+        <small>Laissez vide pour générer un commentaire automatique</small>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer l'évaluation</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Annuler</a>
+</form>
+
+<script>
+    document.getElementById('date').valueAsDate = new Date();
+</script>
+{% endblock %}

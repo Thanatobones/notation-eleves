@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un barème{% endblock %}
+
+{% block content %}
+<h2>Ajouter un nouveau barème de notation</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="name">Nom du barème :</label>
+        <input type="text" id="name" name="name" required placeholder="Ex: Barème IB, Barème exigeant, etc.">
+    </div>
+
+    <h3>Définir les seuils (sur 20)</h3>
+
+    <div class="form-group">
+        <label for="excellent_min">Seuil minimum pour "Excellent" :</label>
+        <input type="number" id="excellent_min" name="excellent_min" step="0.5" min="0" max="20" value="16" required>
+        <small>Note minimum pour obtenir la mention "Excellent"</small>
+    </div>
+
+    <div class="form-group">
+        <label for="good_min">Seuil minimum pour "Bien" :</label>
+        <input type="number" id="good_min" name="good_min" step="0.5" min="0" max="20" value="14" required>
+        <small>Note minimum pour obtenir la mention "Bien"</small>
+    </div>
+
+    <div class="form-group">
+        <label for="average_min">Seuil minimum pour "Assez bien" :</label>
+        <input type="number" id="average_min" name="average_min" step="0.5" min="0" max="20" value="12" required>
+        <small>Note minimum pour obtenir la mention "Assez bien"</small>
+    </div>
+
+    <div class="form-group">
+        <label for="passing_min">Seuil minimum pour "Passable" :</label>
+        <input type="number" id="passing_min" name="passing_min" step="0.5" min="0" max="20" value="10" required>
+        <small>Note minimum pour obtenir la mention "Passable" (moyenne requise)</small>
+    </div>
+
+    <div class="form-group">
+        <label for="poor_min">Seuil minimum pour "Insuffisant" :</label>
+        <input type="number" id="poor_min" name="poor_min" step="0.5" min="0" max="20" value="8" required>
+        <small>Note minimum pour la mention "Insuffisant" (en dessous = "Très insuffisant")</small>
+    </div>
+
+    <button type="submit" class="btn btn-success">Créer le barème</button>
+    <a href="{{ url_for('list_grading_scales') }}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des élèves{% endblock %}
+
+{% block content %}
+<h2>Liste des élèves</h2>
+
+<div style="margin: 20px 0;">
+    <a href="{{ url_for('add_student') }}" class="btn btn-success">➕ Ajouter un élève</a>
+</div>
+
+<div style="margin: 20px 0;">
+    <label>Filtrer par classe :</label>
+    <select onchange="window.location.href='{{ url_for('list_students') }}?class=' + this.value" style="padding: 10px; border-radius: 5px;">
+        <option value="">Toutes les classes</option>
+        {% for class in classes %}
+        <option value="{{ class }}" {% if selected_class == class %}selected{% endif %}>{{ class }}</option>
+        {% endfor %}
+    </select>
+</div>
+
+{% if students %}
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Classe</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.last_name }}</td>
+            <td>{{ student.first_name }}</td>
+            <td>{{ student.class_name }}</td>
+            <td>
+                <a href="{{ url_for('view_student', student_id=student.id) }}" class="btn">Voir détails</a>
+                <a href="{{ url_for('add_grade', student_id=student.id) }}" class="btn btn-success">Ajouter note</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Aucun élève trouvé.</p>
+{% endif %}
+{% endblock %}

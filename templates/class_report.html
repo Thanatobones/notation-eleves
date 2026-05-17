@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Rapport - Classe {{ class_name }}{% endblock %}
+
+{% block content %}
+<h2>Rapport de classe - {{ class_name }}</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Nombre d'élèves</h3>
+        <div class="stat-value">{{ students|length }}</div>
+    </div>
+    <div class="stat-card">
+        <h3>Moyenne de classe</h3>
+        <div class="stat-value">
+            {% if class_stats %}
+            {{ (class_stats|sum(attribute='avg') / class_stats|length)|round(2) }}/20
+            {% else %}
+            N/A
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if chart_data %}
+<div class="chart-container">
+    <h3>Moyennes des élèves</h3>
+    <img src="data:image/png;base64,{{ chart_data }}" alt="Graphique des moyennes">
+</div>
+{% endif %}
+
+{% if class_stats %}
+<h3>Classement des élèves</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Position</th>
+            <th>Élève</th>
+            <th>Moyenne</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stat in class_stats|sort(attribute='avg', reverse=True) %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ stat.name }}</td>
+            <td>
+                <span class="{% if stat.avg >= 14 %}grade-good{% elif stat.avg >= 10 %}grade-average{% else %}grade-poor{% endif %}">
+                    {{ stat.avg }}/20
+                </span>
+            </td>
+            <td>
+                <a href="{{ url_for('view_student', student_id=stat.student_id) }}" class="btn">Voir détails</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<div style="margin: 20px 0;">
+    <a href="{{ url_for('reports') }}" class="btn btn-secondary">Retour aux rapports</a>
+</div>
+{% endblock %}

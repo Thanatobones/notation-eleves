@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter une matière{% endblock %}
+
+{% block content %}
+<h2>Ajouter une nouvelle matière</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="name">Nom de la matière :</label>
+        <input type="text" id="name" name="name" required placeholder="Ex: Mathématiques, Français, Histoire-Géo">
+    </div>
+
+    <div class="form-group">
+        <label for="coefficient">Coefficient :</label>
+        <input type="number" id="coefficient" name="coefficient" step="0.5" min="0.5" value="1.0" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Ajouter la matière</button>
+    <a href="{{ url_for('list_subjects') }}" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}
